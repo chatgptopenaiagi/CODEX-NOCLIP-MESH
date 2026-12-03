@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "version": "0.1.0-beta.1",
+  "exe_sha256": "fd1ef57480c9b016a2efadf34f08ea5cebb1d5f2b96b8266a650b843ab396c15",
+  "silent_timeout": true,
+  "soft_claim_stale": true,
+  "dead_owner_lease_honored": true,
+  "expired_lease_reacquired": true,
+  "restart_marked_live_peer_stale": true
+}

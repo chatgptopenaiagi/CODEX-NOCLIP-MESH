@@ -1,0 +1,7 @@
+/.local/
+/state/
+/dist/
+/codex-noclip*
+*.sqlite3*
+*.test.exe
+__pycache__/

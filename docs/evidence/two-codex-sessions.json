@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Two distinct App Server threads registered simultaneously",
+      "pass": true,
+      "evidence": [
+        "CNM-d4c0a31cd67c6663",
+        "CNM-2e48b570da7ecdd8"
+      ]
+    },
+    {
+      "check": "Both heartbeats advance",
+      "pass": true,
+      "evidence": {
+        "CNM-d4c0a31cd67c6663": 1796300841243,
+        "CNM-2e48b570da7ecdd8": 1796300841203
+      }
+    },
+    {
+      "check": "A sees B and its branch",
+      "pass": true,
+      "evidence": [
+        "msg-934a1ae49a5700a0"
+      ]
+    },
+    {
+      "check": "A claims emulator",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "claim-233c7b22dfdebb32e00b4908",
+          "owner": "CNM-d4c0a31cd67c6663",
+          "type": "emulator",
+          "name": "emulator-5554",
+          "scope": "machine",
+          "resource_id": "machine|emulator|emulator-5554",
+          "state": "ACTIVE",
+          "last_change": 1796300858109
+        }
+      ]
+    },
+    {
+      "check": "B sees A, reads its claim and sends A a structured question",
+      "pass": true,
+      "evidence": {
+        "id": "msg-49d807723149a992",
+        "from": "CNM-2e48b570da7ecdd8",
+        "to": "CNM-d4c0a31cd67c6663",
+        "kind": "QUESTION",
+        "text": "I see your branch is feature/cognitive-browser-shell and you hold the claim on emulator-5554. May I continue the beta.1 verification?",
+        "at": 1796300869121
+      }
+    },
+    {
+      "check": "Same source prefix in separate worktrees and distinct releases stay independent",
+      "pass": true,
+      "evidence": [
+        "source:e:/dragonhydra-football-live/.work/beta1-repair-source|path|e:/dragonhydra-football-live/.work/beta1-repair-source/desktop",
+        "source:e:/dragonhydra-football-live|path|e:/dragonhydra-football-live/desktop",
+        "repo:chatgptopenaiagi/dragonhydra-football-live|github-release|v0.1.0-beta.1",
+        "repo:chatgptopenaiagi/dragonhydra-football-live|github-release|v0.1.0-beta.4"
+      ]
+    },
+    {
+      "check": "A receives B's question and answers the same message",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "msg-6ce4dec1b88cd1c9",
+          "from": "CNM-d4c0a31cd67c6663",
+          "to": "CNM-2e48b570da7ecdd8",
+          "kind": "ANSWER",
+          "text": "Continue beta.1 verification",
+          "reply_to": "msg-49d807723149a992",
+          "at": 1796300881557
+        }
+      ]
+    },
+    {
+      "check": "Exclusive reservation granted",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "lease-c0ba2ca892e9205d5eb97acf",
+          "owner": "CNM-d4c0a31cd67c6663",
+          "type": "port",
+          "name": "49321",
+          "scope": "machine",
+          "resource_id": "machine|port|49321",
+          "state": "ACTIVE",
+          "last_change": 1796300881583,
+          "purpose": "packaging verification",
+          "expires": 1796301781583,
+          "created_at": 1796300881583,
+          "heartbeat": 1796300881583
+        }
+      ]
+    },
+    {
+      "check": "B receives A's answer",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "msg-0060a848ed6ab099",
+          "from": "CNM-2e48b570da7ecdd8",
+          "to": "CNM-d4c0a31cd67c6663",
+          "kind": "ACK",
+          "text": "Acknowledged your answer: \u201cContinue beta.1 verification.\u201d",
+          "at": 1796300893401
+        }
+      ]
+    },
+    {
+      "check": "Concurrent exclusive reservation denied",
+      "pass": true,
+      "evidence": [
+        {
+          "tool": "mesh_observe",
+          "op": "",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "message",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "reserve",
+          "ok": false
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "check": "Shared emulator conflict detected",
+      "pass": true,
+      "evidence": [
+        "collision-98207f999e38ea68f87472a8"
+      ]
+    },
+    {
+      "check": "Shared github-release conflict detected",
+      "pass": true,
+      "evidence": [
+        "collision-bca494bb7326906163fa8238"
+      ]
+    },
+    {
+      "check": "Shared github-repository conflict detected",
+      "pass": true,
+      "evidence": [
+        "collision-71a6fb0ccd34653bb4f0dd75"
+      ]
+    },
+    {
+      "check": "Shared xampp conflict detected",
+      "pass": true,
+      "evidence": [
+        "collision-0036958e2bbd088b04aca82b"
+      ]
+    },
+    {
+      "check": "Broker warns both participants",
+      "pass": true,
+      "evidence": [
+        "msg-805911a6c1c2b7fa",
+        "msg-02047114faef0412",
+        "msg-8505d2298797f850",
+        "msg-534ddd1c62d470d5",
+        "msg-31237a309915128c",
+        "msg-3e54ffbf4ae36ced",
+        "msg-16ce5baa3021f479",
+        "msg-b7877c1bd07cfdf5"
+      ]
+    },
+    {
+      "check": "Unchanged mirrors transmit zero deltas while heartbeats continue",
+      "pass": true,
+      "evidence": {
+        "cursor": 50,
+        "deltas": []
+      }
+    },
+    {
+      "check": "Owner releases reservation",
+      "pass": true,
+      "evidence": "lease-c0ba2ca892e9205d5eb97acf"
+    },
+    {
+      "check": "Incremental cursor returns reservation release",
+      "pass": true,
+      "evidence": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "check": "Peer acquires the released resource",
+      "pass": true,
+      "evidence": "CNM-2e48b570da7ecdd8"
+    },
+    {
+      "check": "Remaining Codex observes disconnected peer and stale claims",
+      "pass": true,
+      "evidence": "CNM-2e48b570da7ecdd8"
+    }
+  ],
+  "sessions": [
+    {
+      "agent": "CNM-d4c0a31cd67c6663",
+      "branch": "feature/cognitive-browser-shell",
+      "event": "ready",
+      "model": "gpt-6.2-sol",
+      "pid": 29200,
+      "thread": "01a23bdf-a03e-70b3-995b-064e4d07c0cb",
+      "workspace": "E:\\DRAGONHYDRA-FOOTBALL-LIVE"
+    },
+    {
+      "agent": "CNM-2e48b570da7ecdd8",
+      "branch": "repair/v0.1.0-beta.1-r1",
+      "event": "ready",
+      "model": "gpt-6.2-sol",
+      "pid": 2700,
+      "thread": "01a23bdf-a046-7e80-b2f2-5e762d663d10",
+      "workspace": "E:\\DRAGONHYDRA-FOOTBALL-LIVE\\.work\\beta1-repair-source"
+    }
+  ],
+  "turns": [
+    {
+      "agent": "CNM-d4c0a31cd67c6663",
+      "status": "completed",
+      "tools": [
+        {
+          "tool": "mesh_observe",
+          "op": "",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "message",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "agent": "CNM-2e48b570da7ecdd8",
+      "status": "completed",
+      "tools": [
+        {
+          "tool": "mesh_observe",
+          "op": "",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "ask",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "agent": "CNM-d4c0a31cd67c6663",
+      "status": "completed",
+      "tools": [
+        {
+          "tool": "mesh_observe",
+          "op": "",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "answer",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "reserve",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "agent": "CNM-2e48b570da7ecdd8",
+      "status": "completed",
+      "tools": [
+        {
+          "tool": "mesh_observe",
+          "op": "",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "message",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "reserve",
+          "ok": false
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "agent": "CNM-d4c0a31cd67c6663",
+      "status": "completed",
+      "tools": [
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "claim",
+          "ok": true
+        },
+        {
+          "tool": "mesh_observe",
+          "op": "",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "agent": "CNM-d4c0a31cd67c6663",
+      "status": "completed",
+      "tools": [
+        {
+          "tool": "mesh_act",
+          "op": "release",
+          "ok": true
+        },
+        {
+          "tool": "mesh_observe",
+          "op": "",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "agent": "CNM-2e48b570da7ecdd8",
+      "status": "completed",
+      "tools": [
+        {
+          "tool": "mesh_act",
+          "op": "reserve",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "agent": "CNM-d4c0a31cd67c6663",
+      "status": "completed",
+      "tools": [
+        {
+          "tool": "mesh_observe",
+          "op": "",
+          "ok": true
+        },
+        {
+          "tool": "mesh_act",
+          "op": "message",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "exe_sha256": "fd1ef57480c9b016a2efadf34f08ea5cebb1d5f2b96b8266a650b843ab396c15"
+}

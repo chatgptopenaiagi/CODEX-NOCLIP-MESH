@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "agents": 2,
+  "health": [
+    "STALE",
+    "STALE"
+  ],
+  "messages": 13,
+  "stale_claims": 11,
+  "cursor": 83,
+  "resumed_at": "2026-12-03T12:30:20.0626562Z"
+}
